@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>USER Registration</title>
+</head>
+
+<body>
+    <h2>User Registration Form</h2>
+	<p th:text="${msg}"></p>
+    <!-- Display success or error message -->
+    <p th:text="${msg}"></p>
+
+    <form th:action="@{/task/register}" th:object="${user}" method="post">
+        
+        <div>
+            <label for="name">User Name:</label>
+            <input type="text" id="name" th:field="*{name}" />
+            <!-- Display error message for name -->
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="email">User Email:</label>
+            <input type="email" id="email" th:field="*{email}" />
+            <!-- Display error message for email -->
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="pswd">User Password:</label>
+            <input type="password" id="pswd" th:field="*{pswd}" />
+            <!-- Display error message for password -->
+            <div th:if="${#fields.hasErrors('pswd')}" th:errors="*{psswd}" style="color: red;"></div>
+        </div>
+        <div>
+            <label for="gender">User Gender:</label>
+            <input type="text" id="gender" th:field="*{gender}" />
+            <!-- Display error message for gender -->
+            <div th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="phno">User Phone No:</label>
+            <input type="tel" id="phno" th:field="*{phno}" />
+            <!-- Display error message for phone number -->
+            <div th:if="${#fields.hasErrors('phno')}" th:errors="*{phno}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <button type="submit">Register User</button>
+		</div>
+	</form>
+</body>
+</html>

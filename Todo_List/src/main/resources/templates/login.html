@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login Page</h2>
+	
+	
+	
+    <form th:action="@{/task/login}" method="post" th:object="${user1}">
+        <div>
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" required />
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" th:field="*{password}" required />
+        </div>
+		
+		<div th:if="${error}" style="color: red;">
+				<p th:text="${error}"></p>
+		</div>
+        <div>
+            <button type="submit">Login</button>
+        </div>
+    </form>
+</body>
+</html>
